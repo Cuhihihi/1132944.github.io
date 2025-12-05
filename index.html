@@ -1,60 +1,39 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-TW">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>1132944</title>
-  <style>
-    body {
-      font-family: "微軟正黑體", sans-serif;
-      background: linear-gradient(to bottom right, #e6dbff, #d6bdfe);
-      color: #333;
-      text-align: center;
-      margin: 0;
-      padding: 0;
-    }
-    header {
-      background-color: #5e50b1;
-      color: white;
-      padding: 20px;
-      font-size: 2em;
-    }
-    section {
-      margin-top: 40px;
-    }
-    .hw-links {
-      margin-top: 30px;
-      padding: 20px;
-      background: #ffb9d4;
-      border-radius: 10px;
-      display: inline-block;
-    }
-    a {
-      color: rgb(51, 0, 38);
-      text-decoration: none;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>井字棋 — 玩家對戰 + 多回合制</title>
+<link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-  <header>
-    1132944 個人網頁
-  </header>
+<div class="container">
+    <h1>井字棋</h1>
 
-  <section>
-    <h2>學號：1132944</h2>
-    <p>這是我的個人作業主頁，未來作業連結會放在下方區域。</p>
-  </section>
+    <div class="rounds">
+        <label for="roundSelect">選擇系列戰：</label>
+        <select id="roundSelect">
+            <option value="3">三戰兩勝</option>
+            <option value="5">五戰三勝</option>
+        </select>
+    </div>
 
-  <div class="hw-links">
-    <h3>作業連結區</h3>
-    <p><a href="#">HW08 -- (尚未上傳)</a></p>
-  </div>
+    <div class="status">
+        目前輪到：<strong id="turn">X</strong>
+    </div>
+    <div id="state"></div>
 
-  <footer style="margin-top:50px; color:gray; font-size:0.9em;">
-    © 2025 by 1132944
-  </footer>
+    <div id="score" class="score">X：0 　O：0</div>
+
+    <div id="board" class="board"></div>
+
+    <div class="controls">
+        <button id="resetGame">重新開始此局</button>
+        <button id="resetAll">重置全部</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
